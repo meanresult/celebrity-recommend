@@ -88,7 +88,7 @@ def _latest_dagrun_state(dag_id: str, session=None) -> str | None:
 
 
 DUCKDB_ENV = {
-    "DUCKDB_PATH": os.getenv("DUCKDB_PATH", "/data/insta_pipeline.duckdb"),
+    "DUCKDB_PATH": os.getenv("DUCKDB_PATH", "/opt/airflow/data/insta_pipeline.duckdb"),
 }
 
 
@@ -158,6 +158,7 @@ with DAG(
         mounts=[
             Mount(source=f"{host_project_root}/transform/insta_dbt", target="/usr/app", type="bind"),
             Mount(source=f"{host_project_root}/.dbt", target="/root/.dbt", type="bind"),
+            Mount(source=f"{host_project_root}/data", target="/opt/airflow/data", type="bind"),
         ],
         working_dir="/usr/app",
         environment=DUCKDB_ENV,
@@ -175,6 +176,7 @@ with DAG(
         mounts=[
             Mount(source=f"{host_project_root}/transform/insta_dbt", target="/usr/app", type="bind"),
             Mount(source=f"{host_project_root}/.dbt", target="/root/.dbt", type="bind"),
+            Mount(source=f"{host_project_root}/data", target="/opt/airflow/data", type="bind"),
         ],
         working_dir="/usr/app",
         environment=DUCKDB_ENV,
