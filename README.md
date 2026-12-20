@@ -173,8 +173,10 @@ PW=<instagram_password>
 HOST_PROJECT_ROOT=/absolute/path/to/insta_pipeline
 AIRFLOW_PROJ_DIR=.
 AIRFLOW_UID=50000
-_AIRFLOW_WWW_USER_USERNAME=airflow
-_AIRFLOW_WWW_USER_PASSWORD=airflow
+INSTAGRAM_EXTRACT_POOL_SLOTS=2
+# 직접 정한 Airflow 관리자 계정 정보를 입력한 뒤 실행
+_AIRFLOW_WWW_USER_USERNAME=
+_AIRFLOW_WWW_USER_PASSWORD=
 ```
 
 설명:
@@ -182,6 +184,8 @@ _AIRFLOW_WWW_USER_PASSWORD=airflow
 - `ID`, `PW`: Instagram 세션 저장용 로그인 정보
 - `HOST_PROJECT_ROOT`: Airflow의 DockerOperator가 호스트 경로를 mount 할 때 사용
 - `AIRFLOW_UID`: Airflow 컨테이너 파일 권한 정합성용
+- `INSTAGRAM_EXTRACT_POOL_SLOTS`: Instagram 브라우저 수집 동시 실행 한도. 기본값은 2이며 Docker에 할당한 CPU/메모리에 맞춰 조정합니다.
+- `_AIRFLOW_WWW_USER_USERNAME`, `_AIRFLOW_WWW_USER_PASSWORD`: 직접 정한 Airflow 관리자 계정 정보. 비워 두면 Compose가 실행을 중단합니다.
 
 현재 공식 런타임에서 `SNOWFLAKE_*` 값은 필요하지 않습니다.
 

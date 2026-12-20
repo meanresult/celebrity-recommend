@@ -1,0 +1,179 @@
+# Instagram 수집 대상 브랜드 설정
+# 활성 브랜드는 두 개씩 같은 UTC 시각에 시작하고, 다음 묶음은 10분 뒤 시작합니다.
+# aarkaam과 kinch는 계정 매핑 확인 전 비활성화하며, 마지막 예비 묶음 시각을 사용합니다.
+brands:
+  - brand_key: 8seconds
+    instagram_id: 8seconds_official
+    dag_id: insta_to_snowflake_dag_v5_8seconds
+    schedule: "0 15 * * *"
+    enabled: true
+  - brand_key: aarkaam
+    instagram_id: aakam.kr
+    dag_id: insta_to_snowflake_dag_v5_aarkaam
+    schedule: "50 17 * * *"
+    enabled: false
+  - brand_key: acnestudios
+    instagram_id: acnestudios
+    dag_id: insta_to_snowflake_dag_v5_acnestudios
+    schedule: "0 15 * * *"
+    enabled: true
+  - brand_key: adidas
+    instagram_id: adidas
+    dag_id: insta_to_snowflake_dag_v5_adidas
+    schedule: "10 15 * * *"
+    enabled: true
+  - brand_key: adlv
+    instagram_id: adlv_official
+    dag_id: insta_to_snowflake_dag_v5_adlv
+    schedule: "10 15 * * *"
+    enabled: true
+  - brand_key: amomento
+    instagram_id: amomento.co
+    dag_id: insta_to_snowflake_dag_v5_amomento
+    schedule: "20 15 * * *"
+    enabled: true
+  - brand_key: andar
+    instagram_id: andar_kr
+    dag_id: insta_to_snowflake_dag_v5_andar
+    schedule: "20 15 * * *"
+    enabled: true
+  - brand_key: anderssonbell
+    instagram_id: adsb_anderssonbell
+    dag_id: insta_to_snowflake_dag_v5_anderssonbell
+    schedule: "30 15 * * *"
+    enabled: true
+  - brand_key: arcteryx
+    instagram_id: arcteryx
+    dag_id: insta_to_snowflake_dag_v5_arcteryx
+    schedule: "30 15 * * *"
+    enabled: true
+  - brand_key: asics
+    instagram_id: asicskr
+    dag_id: insta_to_snowflake_dag_v5_asics
+    schedule: "40 15 * * *"
+    enabled: true
+  - brand_key: avandress
+    instagram_id: avandress_
+    dag_id: insta_to_snowflake_dag_v5_avandress
+    schedule: "40 15 * * *"
+    enabled: true
+  - brand_key: brooksrunning
+    instagram_id: brooksrunning
+    dag_id: insta_to_snowflake_dag_v5_brooksrunning
+    schedule: "50 15 * * *"
+    enabled: true
+  - brand_key: brownbreath
+    instagram_id: brownbreath_
+    dag_id: insta_to_snowflake_dag_v5_brownbreath
+    schedule: "50 15 * * *"
+    enabled: true
+  - brand_key: cos
+    instagram_id: cosstores
+    dag_id: insta_to_snowflake_dag_v5_cos
+    schedule: "0 16 * * *"
+    enabled: true
+  - brand_key: doffjason
+    instagram_id: doffjason
+    dag_id: insta_to_snowflake_dag_v5_doffjason
+    schedule: "0 16 * * *"
+    enabled: true
+  - brand_key: dunst
+    instagram_id: dunst_official
+    dag_id: insta_to_snowflake_dag_v5_dunst
+    schedule: "10 16 * * *"
+    enabled: true
+  - brand_key: hoka
+    instagram_id: hoka
+    dag_id: insta_to_snowflake_dag_v5_hoka
+    schedule: "10 16 * * *"
+    enabled: true
+  - brand_key: juun_j
+    instagram_id: juun.j_official
+    dag_id: insta_to_snowflake_dag_v5_juun_j
+    schedule: "20 16 * * *"
+    enabled: true
+  - brand_key: kinch
+    instagram_id: kinchi_official
+    dag_id: insta_to_snowflake_dag_v5_kinch
+    schedule: "50 17 * * *"
+    enabled: false
+  - brand_key: lemaire
+    instagram_id: lemaire_official
+    dag_id: insta_to_snowflake_dag_v5_lemaire
+    schedule: "20 16 * * *"
+    enabled: true
+  - brand_key: maisonmargiela
+    instagram_id: maisonmargiela
+    dag_id: insta_to_snowflake_dag_v5_maisonmargiela
+    schedule: "30 16 * * *"
+    enabled: true
+  - brand_key: mardi_mercredi
+    instagram_id: mardi_mercredi_official
+    dag_id: insta_to_snowflake_dag_v5_mardi_mercredi
+    schedule: "30 16 * * *"
+    enabled: true
+  - brand_key: matinkim
+    instagram_id: matinkim_magazine
+    dag_id: insta_to_snowflake_dag_v5_matinkim
+    schedule: "40 16 * * *"
+    enabled: true
+  - brand_key: musinsa_standard
+    instagram_id: musinsa_standard
+    dag_id: insta_to_snowflake_dag_v5_musinsa_standard
+    schedule: "40 16 * * *"
+    enabled: true
+  - brand_key: newbalance
+    instagram_id: newbalance
+    dag_id: insta_to_snowflake_dag_v5_newbalance
+    schedule: "50 16 * * *"
+    enabled: true
+  - brand_key: nike
+    instagram_id: nike
+    dag_id: insta_to_snowflake_dag_v5_nike
+    schedule: "50 16 * * *"
+    enabled: true
+  - brand_key: on
+    instagram_id: on.korea
+    dag_id: insta_to_snowflake_dag_v5_on
+    schedule: "0 17 * * *"
+    enabled: true
+  - brand_key: originals
+    instagram_id: originals_kr
+    dag_id: insta_to_snowflake_dag_v5_originals
+    schedule: "0 17 * * *"
+    enabled: true
+  - brand_key: ourlegacy
+    instagram_id: ourlegacy
+    dag_id: insta_to_snowflake_dag_v5_ourlegacy
+    schedule: "10 17 * * *"
+    enabled: true
+  - brand_key: patagonia
+    instagram_id: patagonia
+    dag_id: insta_to_snowflake_dag_v5_patagonia
+    schedule: "10 17 * * *"
+    enabled: true
+  - brand_key: satisfy
+    instagram_id: satisfyrunning
+    dag_id: insta_to_snowflake_dag_v5_satisfy
+    schedule: "20 17 * * *"
+    enabled: true
+  - brand_key: thenorthface
+    instagram_id: thenorthface_kr
+    dag_id: insta_to_snowflake_dag_v5_thenorthface
+    schedule: "20 17 * * *"
+    enabled: true
+  - brand_key: uniqlo
+    instagram_id: uniqlo
+    dag_id: insta_to_snowflake_dag_v5_uniqlo
+    schedule: "30 17 * * *"
+    enabled: true
+  - brand_key: xexymix
+    instagram_id: xexymix
+    dag_id: insta_to_snowflake_dag_v5_xexymix
+    schedule: "30 17 * * *"
+    enabled: true
+  - brand_key: yeseyeesee
+    instagram_id: yeseyesee_official
+    dag_id: insta_to_snowflake_dag_v5_yeseyeesee
+    schedule: "40 17 * * *"
+    enabled: true

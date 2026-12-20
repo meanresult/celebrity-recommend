@@ -52,6 +52,9 @@ Thumbs.db
 # etc
 .ipynb_checkpoints/
 *.json
+!tagscope/frontend/package.json
+!tagscope/frontend/package-lock.json
+!tagscope/frontend/tsconfig.json
 *copy.py
 tutorial.txt
 secrets/login_failed.png

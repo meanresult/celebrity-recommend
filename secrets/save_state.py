@@ -25,7 +25,7 @@ def main():
         page = context.new_page()
 
         page.goto(LOGIN_URL)
-        print("브라우저에서 로그인 완료(사람이 직접 or 자동)한 다음, 인스타 메인 화면이 보이면 엔터를 누르세요.")
+        print("Instagram 로그인 창을 엽니다. 자동 입력된 계정을 확인하고, 추가 인증 요청이 있으면 브라우저에서 완료하세요.")
 
         page.wait_for_selector("input[name='username'], input[name='email']")
         page.wait_for_selector("input[name='password'], input[name='pass']")
@@ -39,8 +39,11 @@ def main():
             page.fill("input[name='password']", PW)
             page.click("button[type='submit']")
 
-        # ✅ 로그인 완료 대기: URL이 login이 아니게 되거나, 홈/피드 요소가 뜰 때까지
-        page.wait_for_timeout(15000)
+        input(
+            "브라우저에서 로그인과 필요한 인증을 완료하세요. "
+            "Instagram 메인 화면이 보이면 터미널에서 Enter를 누르세요. "
+        )
+        page.wait_for_timeout(1000)
 
         try:
             btn = page.get_by_role("button", name="정보 저장")

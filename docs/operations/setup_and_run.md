@@ -46,8 +46,10 @@ PW=<instagram_password>
 HOST_PROJECT_ROOT=/absolute/path/to/insta_pipeline
 AIRFLOW_PROJ_DIR=.
 AIRFLOW_UID=50000
-_AIRFLOW_WWW_USER_USERNAME=airflow
-_AIRFLOW_WWW_USER_PASSWORD=airflow
+INSTAGRAM_EXTRACT_POOL_SLOTS=2
+# 직접 정한 Airflow 관리자 계정 정보를 입력한 뒤 실행
+_AIRFLOW_WWW_USER_USERNAME=
+_AIRFLOW_WWW_USER_PASSWORD=
 ```
 
 설명:
@@ -58,6 +60,10 @@ _AIRFLOW_WWW_USER_PASSWORD=airflow
   Airflow 안에서 dbt DockerOperator가 호스트 경로를 mount 할 때 사용합니다.
 - `AIRFLOW_UID`
   Airflow 컨테이너 파일 권한용입니다.
+- `INSTAGRAM_EXTRACT_POOL_SLOTS`
+  Instagram 수집 task의 동시 실행 한도입니다. 기본값은 2이며 Docker 자원에 맞춰 조정합니다. Airflow 초기화 단계에서 `instagram_extract_pool`을 생성 또는 갱신합니다.
+- `_AIRFLOW_WWW_USER_USERNAME`, `_AIRFLOW_WWW_USER_PASSWORD`
+  직접 정한 Airflow 초기 관리자 계정 정보입니다. 비워 두면 Compose가 실행을 중단합니다.
 
 중요:
 

@@ -171,6 +171,10 @@ def create_instagram_brand_dag(config: BrandDagConfig) -> DAG | None:
         pool="instagram_extract_pool",
         pool_slots=1,
         execution_timeout=timedelta(minutes=40),
+        retries=4,
+        retry_delay=timedelta(minutes=5),
+        retry_exponential_backoff=True, # 재시도 간격을 지수적으로 증가
+        max_retry_delay=timedelta(minutes=10), #최대 재시도 간격
     )
     def extract_instagram_data(debug: bool = True) -> str:
         from extractors.instagram_scraper import run
