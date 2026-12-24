@@ -45,7 +45,7 @@ export function CoBrandsView({ allBrands }: Props) {
         {
           label: "분석된 계정 수",
           value: `${data.kpi.total_accounts.toLocaleString()}개`,
-          note: "선택 브랜드를 태그한 계정",
+          note: "선택한 브랜드를 모두 태그한 계정",
         },
         {
           label: "발견된 공통 태그 브랜드",
@@ -73,7 +73,7 @@ export function CoBrandsView({ allBrands }: Props) {
 
       <main className="ml-52 flex-1 p-8">
         <h1 className="text-xl font-bold text-gray-900 mb-1">공통 태그 분석</h1>
-        <p className="text-sm text-gray-400 mb-6">선택 브랜드를 태그한 사람들이 함께 태그한 계정</p>
+        <p className="text-sm text-gray-400 mb-6">선택한 브랜드를 모두 태그한 사람들이 추가로 태그한 계정</p>
 
         {selectedBrands.length === 0 && (
           <div className="text-sm text-gray-400 mt-16 text-center">
@@ -92,7 +92,7 @@ export function CoBrandsView({ allBrands }: Props) {
                 <p className="text-4xl mb-4">🔍</p>
                 <p className="text-base font-semibold text-gray-700 mb-1">공통 태그 계정이 없습니다</p>
                 <p className="text-sm text-gray-400">
-                  선택한 브랜드를 모두 함께 태그한 계정이 없어요.
+                  선택한 브랜드를 모두 태그한 계정이 없어요.
                   <br />브랜드 조합을 바꿔보세요.
                 </p>
               </div>

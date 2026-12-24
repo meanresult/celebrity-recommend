@@ -43,7 +43,7 @@ def build_co_brand_ranking_query(brands: list[str]) -> str:
     ranked AS (
         SELECT
             c.tagged_account,
-            COUNT(*) AS tagger_count,
+            COUNT(DISTINCT c.insta_id) AS tagger_count,
             COUNT(DISTINCT p.post_id) AS selected_brand_tag_post_count
         FROM co_brand_taggers c
         LEFT JOIN selected_brand_posts p ON p.insta_id = c.insta_id
