@@ -41,7 +41,7 @@ def get_co_brands(req: CoBrandRequest) -> dict:
             "rank": int(r["RANK"]),
             "tagged_account": str(r["TAGGED_ACCOUNT"]),
             "tagger_count": int(r["TAGGER_COUNT"]),
-            "total_tag_count": int(r["TOTAL_TAG_COUNT"]),
+            "selected_brand_tag_post_count": int(r["SELECTED_BRAND_TAG_POST_COUNT"]),
             "tagger_ratio": float(r["TAGGER_RATIO"]),
         })
 

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 
+# 게시물 수와 최근 태그일이 같아도 페이지마다 순위가 바뀌지 않도록 ID로 동점을 푼다.
+_TAGGER_ORDER = "tag_count DESC, latest_tag_date DESC NULLS LAST, insta_id ASC"
+
+
 def _escape(value: str) -> str:
     return value.replace("'", "''")
 
@@ -12,40 +16,48 @@ def _in_clause(brands: list[str]) -> str:
 def _selected_brand_accounts_cte(brands: list[str]) -> str:
     return f"""
     selected_brand_accounts AS (
-        SELECT insta_id
+        SELECT DISTINCT insta_id
         FROM MART.account_tagged_accounts
         WHERE tagged_account IN ({_in_clause(brands)})
-        GROUP BY insta_id
-        HAVING COUNT(DISTINCT tagged_account) = {len(brands)}
+    )"""
+
+
+def _tagger_post_counts_cte(brands: list[str]) -> str:
+    return f"""
+    tagger_post_counts AS (
+        SELECT
+            g.insta_id,
+            COUNT(DISTINCT g.post_id) AS tag_count,
+            MAX(g.post_date) AS latest_tag_date
+        FROM STAGE.group_by_tagged_post g
+        INNER JOIN selected_brand_accounts s ON g.insta_id = s.insta_id
+        WHERE g.tagged_account IN ({_in_clause(brands)})
+        GROUP BY g.insta_id
     )"""
 
 
 def build_tagger_kpi_query(brands: list[str]) -> str:
     return f"""
     WITH {_selected_brand_accounts_cte(brands)},
+    {_tagger_post_counts_cte(brands)},
     metrics AS (
         SELECT
-            COUNT(DISTINCT s.insta_id) AS total_accounts,
-            COALESCE(AVG(sub.tag_count), 0) AS avg_tag_count
-        FROM selected_brand_accounts s
-        LEFT JOIN (
-            SELECT insta_id, SUM(tagged_post_count) AS tag_count
-            FROM MART.account_tagged_accounts
-            WHERE tagged_account IN ({_in_clause(brands)})
-            GROUP BY insta_id
-        ) sub ON s.insta_id = sub.insta_id
+            COUNT(*) AS total_accounts,
+            COALESCE(AVG(tag_count), 0) AS avg_tag_count
+        FROM tagger_post_counts
     ),
     top_tagger AS (
-        SELECT
-            a.insta_id,
-            COALESCE(MAX(NULLIF(a.insta_name, 'unknown')), a.insta_id) AS display_name,
-            SUM(a.tagged_post_count) AS tag_count
-        FROM MART.account_tagged_accounts a
-        INNER JOIN selected_brand_accounts s ON a.insta_id = s.insta_id
-        WHERE a.tagged_account IN ({_in_clause(brands)})
-        GROUP BY a.insta_id
-        ORDER BY tag_count DESC
-        LIMIT 1
+        SELECT c.insta_id,
+               COALESCE(MAX(NULLIF(a.insta_name, 'unknown')), c.insta_id) AS display_name,
+               c.tag_count
+        FROM (
+            SELECT insta_id, tag_count
+            FROM tagger_post_counts
+            ORDER BY {_TAGGER_ORDER}
+            LIMIT 1
+        ) c
+        INNER JOIN MART.account_tagged_accounts a ON a.insta_id = c.insta_id
+        GROUP BY c.insta_id, c.tag_count
     )
     SELECT
         m.total_accounts,
@@ -62,30 +74,35 @@ def build_tagger_list_query(brands: list[str], limit: int, offset: int) -> str:
     excluded = _in_clause(brands)
     return f"""
     WITH {_selected_brand_accounts_cte(brands)},
-    ranked AS (
-        SELECT
-            a.insta_id,
-            COALESCE(MAX(NULLIF(a.insta_name, 'unknown')), a.insta_id) AS insta_name,
-            SUM(a.tagged_post_count) AS tag_count,
-            MAX(a.last_tagged_date) AS latest_tag_date,
-            COUNT(DISTINCT ot.tagged_account) AS other_brand_count
+    {_tagger_post_counts_cte(brands)},
+    other_brand_counts AS (
+        SELECT a.insta_id, COUNT(DISTINCT a.tagged_account) AS other_brand_count
         FROM MART.account_tagged_accounts a
         INNER JOIN selected_brand_accounts s ON a.insta_id = s.insta_id
-        LEFT JOIN MART.account_tagged_accounts ot
-            ON ot.insta_id = a.insta_id
-            AND ot.tagged_account NOT IN ({excluded})
-        WHERE a.tagged_account IN ({excluded})
+        WHERE a.tagged_account NOT IN ({excluded})
         GROUP BY a.insta_id
+    ),
+    ranked AS (
+        SELECT
+            c.insta_id,
+            COALESCE(MAX(NULLIF(a.insta_name, 'unknown')), c.insta_id) AS insta_name,
+            c.tag_count,
+            c.latest_tag_date,
+            COALESCE(o.other_brand_count, 0) AS other_brand_count
+        FROM tagger_post_counts c
+        INNER JOIN MART.account_tagged_accounts a ON a.insta_id = c.insta_id
+        LEFT JOIN other_brand_counts o ON o.insta_id = c.insta_id
+        GROUP BY c.insta_id, c.tag_count, c.latest_tag_date, o.other_brand_count
     )
     SELECT
-        ROW_NUMBER() OVER (ORDER BY tag_count DESC, latest_tag_date DESC) AS rank,
+        ROW_NUMBER() OVER (ORDER BY {_TAGGER_ORDER}) AS rank,
         insta_id,
         insta_name,
         tag_count,
         latest_tag_date,
         other_brand_count
     FROM ranked
-    ORDER BY tag_count DESC, latest_tag_date DESC
+    ORDER BY rank
     LIMIT {limit} OFFSET {offset}
     """
 

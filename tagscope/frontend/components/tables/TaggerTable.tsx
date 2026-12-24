@@ -33,9 +33,9 @@ export function TaggerTable({
             <th className="text-left py-3 px-3 w-8"></th>
             <th className="text-left py-3 px-3">계정 ID</th>
             <th className="text-left py-3 px-3">표시 이름</th>
-            <th className="text-left py-3 px-3 w-40">태그 횟수</th>
+            <th className="text-left py-3 px-3 w-40">태그 게시물 수</th>
             <th className="text-left py-3 px-3">최근 태그일</th>
-            <th className="text-left py-3 px-3">함께 태그한 브랜드</th>
+            <th className="text-left py-3 px-3">함께 태그한 계정 수</th>
           </tr>
         </thead>
         <tbody>

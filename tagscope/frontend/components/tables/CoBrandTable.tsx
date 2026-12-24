@@ -16,7 +16,7 @@ export function CoBrandTable({ rows, maxTaggerCount, onRowClick }: Props) {
           <th className="text-left py-3 px-3 w-12">순위</th>
           <th className="text-left py-3 px-3">계정/브랜드명</th>
           <th className="text-left py-3 px-3 w-48">태그한 사람 수</th>
-          <th className="text-left py-3 px-3">총 태그 횟수</th>
+          <th className="text-left py-3 px-3">선택 브랜드 태그 게시물 수</th>
           <th className="text-left py-3 px-3">비율</th>
         </tr>
       </thead>
@@ -40,7 +40,7 @@ export function CoBrandTable({ rows, maxTaggerCount, onRowClick }: Props) {
                 <span className="text-gray-700 tabular-nums w-12 text-right">{row.tagger_count.toLocaleString()}명</span>
               </div>
             </td>
-            <td className="py-3 px-3 text-gray-700">{row.total_tag_count.toLocaleString()}회</td>
+            <td className="py-3 px-3 text-gray-700">{row.selected_brand_tag_post_count.toLocaleString()}개</td>
             <td className="py-3 px-3 text-[#E1306C] font-semibold">{row.tagger_ratio}%</td>
           </tr>
         ))}

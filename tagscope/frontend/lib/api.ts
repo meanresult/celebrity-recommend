@@ -88,7 +88,7 @@ export interface CoBrandRow {
   rank: number;
   tagged_account: string;
   tagger_count: number;
-  total_tag_count: number;
+  selected_brand_tag_post_count: number;
   tagger_ratio: number;
 }
 

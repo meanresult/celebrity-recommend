@@ -28,24 +28,35 @@ def build_co_brand_ranking_query(brands: list[str]) -> str:
     total AS (
         SELECT COUNT(*) AS total FROM selected_brand_accounts
     ),
-    ranked AS (
-        SELECT
-            a.tagged_account,
-            COUNT(DISTINCT a.insta_id) AS tagger_count,
-            SUM(a.tagged_post_count) AS total_tag_count
+    selected_brand_posts AS (
+        SELECT DISTINCT g.insta_id, g.post_id
+        FROM STAGE.group_by_tagged_post g
+        INNER JOIN selected_brand_accounts s ON g.insta_id = s.insta_id
+        WHERE g.tagged_account IN ({excluded})
+    ),
+    co_brand_taggers AS (
+        SELECT DISTINCT a.tagged_account, a.insta_id
         FROM MART.account_tagged_accounts a
         INNER JOIN selected_brand_accounts s ON a.insta_id = s.insta_id
         WHERE a.tagged_account NOT IN ({excluded})
-        GROUP BY a.tagged_account
+    ),
+    ranked AS (
+        SELECT
+            c.tagged_account,
+            COUNT(*) AS tagger_count,
+            COUNT(DISTINCT p.post_id) AS selected_brand_tag_post_count
+        FROM co_brand_taggers c
+        LEFT JOIN selected_brand_posts p ON p.insta_id = c.insta_id
+        GROUP BY c.tagged_account
     )
     SELECT
-        ROW_NUMBER() OVER (ORDER BY tagger_count DESC, total_tag_count DESC) AS rank,
+        ROW_NUMBER() OVER (ORDER BY tagger_count DESC, selected_brand_tag_post_count DESC) AS rank,
         r.tagged_account,
         r.tagger_count,
-        r.total_tag_count,
+        r.selected_brand_tag_post_count,
         ROUND(r.tagger_count * 100.0 / t.total, 1) AS tagger_ratio
     FROM ranked r, total t
-    ORDER BY tagger_count DESC, total_tag_count DESC
+    ORDER BY tagger_count DESC, selected_brand_tag_post_count DESC
     """
 
 

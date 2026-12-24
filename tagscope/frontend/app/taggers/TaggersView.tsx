@@ -67,19 +67,19 @@ export function TaggersView({ allBrands, highlight, initialBrandsParam }: Props)
   const kpiCards = data
     ? [
         {
-          label: "공통 태그 계정 수",
+          label: "선택 브랜드 태그 계정 수",
           value: `${data.kpi.total_accounts.toLocaleString()}개`,
           note: `${selectedBrands.length}개 브랜드 기준`,
         },
         {
-          label: "평균 태그 횟수",
+          label: "평균 태그 게시물 수",
           value: `${data.kpi.avg_tag_count.toFixed(1)}회`,
           note: "계정당 평균",
         },
         {
           label: "최다 태그 계정",
           value: `@${data.kpi.top_tagger_name ?? "-"}`,
-          note: `${data.kpi.top_tagger_count}회 태그`,
+          note: `${data.kpi.top_tagger_count}개 게시물`,
         },
       ]
     : [];
@@ -92,7 +92,7 @@ export function TaggersView({ allBrands, highlight, initialBrandsParam }: Props)
 
       <main className="ml-52 flex-1 p-8">
         <h1 className="text-xl font-bold text-gray-900 mb-1">브랜드 태거 조회</h1>
-        <p className="text-sm text-gray-400 mb-6">선택된 브랜드를 태그한 계정 목록</p>
+        <p className="text-sm text-gray-400 mb-6">선택한 브랜드에 태그된 계정 목록</p>
 
         {selectedBrands.length === 0 && (
           <div className="text-sm text-gray-400 mt-16 text-center">
@@ -109,9 +109,9 @@ export function TaggersView({ allBrands, highlight, initialBrandsParam }: Props)
             {!loading && data && data.kpi.total_accounts === 0 && (
               <div className="flex flex-col items-center justify-center mt-24 text-center">
                 <p className="text-4xl mb-4">🔍</p>
-                <p className="text-base font-semibold text-gray-700 mb-1">공통 태그 계정이 없습니다</p>
+                <p className="text-base font-semibold text-gray-700 mb-1">선택 브랜드 태그 계정이 없습니다</p>
                 <p className="text-sm text-gray-400">
-                  선택한 {selectedBrands.length}개 브랜드를 모두 함께 태그한 계정이 없어요.
+                  선택한 {selectedBrands.length}개 브랜드 중 태그한 계정이 없어요.
                   <br />브랜드 조합을 바꿔보세요.
                 </p>
               </div>
